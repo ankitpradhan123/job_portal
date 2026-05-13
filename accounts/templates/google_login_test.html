@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Google Login Test</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 60px auto; padding: 0 20px; }
+    button { padding: 10px 24px; background: #4285f4; color: white; border: none; border-radius: 6px; font-size: 15px; cursor: pointer; }
+    button:hover { background: #3367d6; }
+    textarea { width: 100%; margin-top: 8px; font-size: 12px; }
+    label { font-weight: bold; }
+    .success { color: green; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h2>Google Login — Token Generator</h2>
+  <p>Click the button, sign in, and copy the <code>id_token</code> into Postman.</p>
+  <br/>
+  <button onclick="loginWithGoogle()">Sign in with Google</button>
+
+  <br/><br/>
+  <label>id_token (copy into Postman → Google Login):</label>
+  <textarea id="token_output" rows="8" placeholder="Token will appear here after sign in..."></textarea>
+  <p id="status"></p>
+
+  <script>
+    const CLIENT_ID = "{{ google_client_id }}";
+    const REDIRECT_URI = window.location.href.split('?')[0].split('#')[0];
+
+    function loginWithGoogle() {
+      const authUrl = "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({
+        client_id: CLIENT_ID,
+        redirect_uri: REDIRECT_URI,
+        response_type: "id_token",
+        scope: "openid email profile",
+        nonce: Math.random().toString(36).substring(2),
+      });
+      window.location.href = authUrl;
+    }
+
+    // After Google redirects back, token is in the URL hash
+    if (window.location.hash.includes("id_token")) {
+      const params = new URLSearchParams(window.location.hash.substring(1));
+      const idToken = params.get("id_token");
+      if (idToken) {
+        document.getElementById('token_output').value = idToken;
+        document.getElementById('status').className = 'success';
+        document.getElementById('status').textContent = 'Token received. Copy it into Postman.';
+        history.replaceState(null, "", window.location.pathname);
+      }
+    }
+  </script>
+</body>
+</html>
