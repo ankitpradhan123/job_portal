@@ -18,10 +18,10 @@ class Job(TimeStampedModel):
     salary_min = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
     salary_max = models.DecimalField(max_digits=12, decimal_places=2, null=True, blank=True)
     salary_currency = models.CharField(max_length=3, default='INR')
-    skills = models.ManyToManyField('app.Tag', blank=True, related_name='jobs')
-    category = models.ForeignKey(
-        'app.Category', on_delete=models.SET_NULL, null=True, blank=True, related_name='jobs'
-    )
+    # skills = models.ManyToManyField('app.Tag', blank=True, related_name='jobs')
+    # category = models.ForeignKey(
+    #     'app.Category', on_delete=models.SET_NULL, null=True, blank=True, related_name='jobs'
+    # )
     source_url = models.URLField()
     source_platform = models.CharField(max_length=50, default='jsearch')
     source_hash = models.CharField(max_length=64, unique=True, null=True, blank=True, db_index=True)

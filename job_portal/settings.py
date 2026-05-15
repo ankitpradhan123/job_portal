@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     # Local
     'accounts',
     'app',
+    'django_celery_beat'
 ]
 
 MIDDLEWARE = [
@@ -109,6 +110,9 @@ CELERY_RESULT_BACKEND = os.getenv('REDIS_URL', 'redis://localhost:6379/0')
 CELERY_TIMEZONE = 'Asia/Kolkata'
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
+
+# -----CELERY BEAT ---
+CELERY_BEAT = 'django_celery_beat.schedulers:DatabaseScheduler'
 
 # --- Razorpay ---
 RAZORPAY_KEY_ID = os.getenv('RAZORPAY_KEY_ID', '')

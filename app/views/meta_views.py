@@ -2,30 +2,9 @@ from rest_framework import generics
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from app.models import Category, Job, Tag
+from app.models import Job
 from app.repositories.company_repo import CompanyRepository
 from app.repositories.job_repo import JobRepository
-from app.serializers.job import CategorySerializer, TagSerializer
-
-
-class CategoryListView(generics.ListAPIView):
-    serializer_class = CategorySerializer
-    pagination_class = None
-
-    def get_queryset(self):
-        return Category.objects.all()
-
-
-class TagListView(generics.ListAPIView):
-    serializer_class = TagSerializer
-    pagination_class = None
-
-    def get_queryset(self):
-        qs = Tag.objects.all()
-        q = self.request.query_params.get('q')
-        if q:
-            qs = qs.filter(name__icontains=q)
-        return qs
 
 
 class LocationListView(APIView):

@@ -13,10 +13,8 @@ from app.views.job_views import (
     SavedJobsListView,
 )
 from app.views.meta_views import (
-    CategoryListView,
     LocationListView,
     PlatformStatsView,
-    TagListView,
 )
 from app.views.payment_views import (
     CreateOrderView,
@@ -44,8 +42,6 @@ urlpatterns = [
     path('companies/<uuid:company_id>/jobs/', CompanyJobsView.as_view(), name='company-jobs'),
 
     # Meta / utility
-    path('categories/', CategoryListView.as_view(), name='category-list'),
-    path('tags/', TagListView.as_view(), name='tag-list'),
     path('locations/', LocationListView.as_view(), name='location-list'),
     path('stats/', PlatformStatsView.as_view(), name='platform-stats'),
 

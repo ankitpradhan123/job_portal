@@ -11,7 +11,7 @@ from app.services.job_search import JobSearchService
 def _filters_from_request(request):
     keys = [
         'location', 'location_type', 'employment_type', 'experience_level',
-        'category', 'salary_min', 'salary_max', 'skills', 'remote',
+        'salary_min', 'salary_max', 'remote',
         'posted_within', 'sort',
     ]
     return {k: request.query_params.get(k) for k in keys if request.query_params.get(k)}

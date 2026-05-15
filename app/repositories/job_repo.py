@@ -10,7 +10,7 @@ from app.models import Job
 class JobRepository:
 
     def search(self, query=None, filters=None):
-        qs = Job.objects.filter(is_active=True).select_related('company', 'category').prefetch_related('skills')
+        qs = Job.objects.filter(is_active=True).select_related('company')
         filters = filters or {}
 
         if query:
@@ -30,15 +30,10 @@ class JobRepository:
             qs = qs.filter(employment_type=filters['employment_type'])
         if filters.get('experience_level'):
             qs = qs.filter(experience_level=filters['experience_level'])
-        if filters.get('category'):
-            qs = qs.filter(category__slug=filters['category'])
         if filters.get('salary_min'):
             qs = qs.filter(salary_min__gte=filters['salary_min'])
         if filters.get('salary_max'):
             qs = qs.filter(salary_max__lte=filters['salary_max'])
-        if filters.get('skills'):
-            skill_slugs = filters['skills'] if isinstance(filters['skills'], list) else filters['skills'].split(',')
-            qs = qs.filter(skills__slug__in=skill_slugs).distinct()
         if filters.get('remote'):
             qs = qs.filter(location_type='remote')
         if filters.get('posted_within'):
@@ -55,7 +50,7 @@ class JobRepository:
         return qs
 
     def get_by_id(self, job_id):
-        return Job.objects.select_related('company', 'category').prefetch_related('skills').get(
+        return Job.objects.select_related('company').get(
             id=job_id, is_active=True
         )
 

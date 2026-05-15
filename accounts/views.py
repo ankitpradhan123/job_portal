@@ -75,7 +75,6 @@ class LogoutView(APIView):
 
 
 class MeView(APIView):
-    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         return Response(UserSerializer(request.user).data)
@@ -98,7 +97,6 @@ class MeView(APIView):
 
 
 class PreferencesView(APIView):
-    permission_classes = [IsAuthenticated]
 
     def get(self, request):
         pref, _ = UserPreference.objects.get_or_create(user=request.user)

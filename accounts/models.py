@@ -56,7 +56,7 @@ class UserProfile(models.Model):
 
 class UserPreference(models.Model):
     user = models.OneToOneField(CustomUser, on_delete=models.CASCADE, related_name='preference')
-    email_alerts_enabled = models.BooleanField(default=True)
+    email_alerts_enabled = models.BooleanField(default=False)
     alert_frequency = models.CharField(max_length=20, default='weekly')
     preferred_job_types = models.JSONField(default=list)
     min_salary = models.PositiveIntegerField(null=True, blank=True)
