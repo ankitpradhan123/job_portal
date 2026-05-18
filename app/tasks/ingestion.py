@@ -11,7 +11,7 @@ from django.utils.dateparse import parse_datetime
 logger = logging.getLogger(__name__)
 
 
-# @shared_task(name='app.ingest_jobs')
+@shared_task(name='app.ingest_jobs')
 def ingest_jobs():
     """Ingest jobs for all active ScraperSource rows.
 
